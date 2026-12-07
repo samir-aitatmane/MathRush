@@ -1,0 +1,7 @@
+{
+  // Le dossier "web" est hébergé tel quel comme Mini App (pas d'étape de build).
+  "static": {
+    "source": "web"
+  },
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json"
+}

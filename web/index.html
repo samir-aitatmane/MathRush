@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Calcul Express</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Accueil -->
+  <section id="screen-home" class="screen active">
+    <div class="logo">
+      <span class="logo-ops">+ − × ÷</span>
+      <h1>Calcul Express</h1>
+      <p class="tagline">60 secondes. Un max de calculs.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-label">Record</span><span class="stat-value" id="home-best">–</span></div>
+      <div class="stat"><span class="stat-label">Rang</span><span class="stat-value" id="home-rank">–</span></div>
+    </div>
+    <button class="btn primary big" id="btn-play">Jouer</button>
+    <button class="btn" id="btn-board">Classement</button>
+    <p class="hint">Tape la réponse : elle est validée toute seule.<br>Enchaîne les bonnes réponses pour monter en niveau.</p>
+  </section>
+
+  <!-- Partie -->
+  <section id="screen-game" class="screen">
+    <div class="hud">
+      <div class="hud-item"><span class="stat-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item center"><span class="stat-label">Niveau</span><span id="hud-level" class="hud-value">1</span></div>
+      <div class="hud-item right"><span class="stat-label">Combo</span><span id="hud-combo" class="hud-value">×0</span></div>
+    </div>
+    <div class="timer"><div class="timer-bar" id="timer-bar"></div><span id="timer-text">60</span></div>
+    <div class="question-box">
+      <div id="question" class="question">3 + 4</div>
+      <div id="answer" class="answer">&nbsp;</div>
+      <div id="float" class="float"></div>
+    </div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="skip" class="key-alt">Passer<small>−2 s</small></button>
+      <button data-k="0">0</button>
+      <button data-k="del" class="key-alt" aria-label="Effacer">⌫</button>
+    </div>
+  </section>
+
+  <!-- Résultat -->
+  <section id="screen-result" class="screen">
+    <h2 id="result-title">Temps écoulé !</h2>
+    <div class="result-score"><span id="result-score">0</span><small>points</small></div>
+    <div id="result-record" class="badge hidden">🎉 Nouveau record !</div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-label">Bonnes réponses</span><span class="stat-value" id="result-correct">0</span></div>
+      <div class="stat"><span class="stat-label">Meilleur combo</span><span class="stat-value" id="result-combo">0</span></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-label">Record</span><span class="stat-value" id="result-best">–</span></div>
+      <div class="stat"><span class="stat-label">Rang</span><span class="stat-value" id="result-rank">–</span></div>
+    </div>
+    <p id="result-msg" class="msg"></p>
+    <button class="btn primary big" id="btn-replay">Rejouer</button>
+    <button class="btn" id="btn-share">Défier un ami</button>
+    <button class="btn ghost" id="btn-result-board">Classement</button>
+  </section>
+
+  <!-- Classement -->
+  <section id="screen-board" class="screen">
+    <h2>🏆 Classement</h2>
+    <ol id="board-list" class="board"></ol>
+    <p id="board-me" class="msg"></p>
+    <button class="btn primary" id="btn-board-play">Jouer</button>
+    <button class="btn ghost" id="btn-board-back">Retour</button>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
